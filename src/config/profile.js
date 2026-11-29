@@ -1,49 +1,51 @@
+/**
+ * PROFILE CONFIG — edit this one file to update the whole site.
+ * Any social link left as "" is hidden automatically.
+ */
 export const PROFILE = {
   name: "Abhishek Upadhyay",
-  brandName: "ABHISHEK",
-  title: "Software Developer",
+  firstName: "Abhishek",
+  lastName: "Upadhyay",
+  initials: "AU",
   role: "Software Developer",
-  headline: "Software Developer building real-world digital solutions.",
-  subheading: "Software developer focused on web development, backend systems, IoT, LMS platforms, and automation.",
-  statusBadge: "Available for Opportunities",
+  roles: ["Software Developer", "Backend Engineer", "LMS Developer", "Automation & IoT"],
+  headline: "I build reliable web platforms, backend systems and automation that solve real problems.",
+  statusBadge: "Open to opportunities",
   location: "India",
+
+  // Public contact email shown on the site. Leave "" to hide.
   email: "",
-  phone: "",
+
   githubUsername: "amanupadhyay2030-rgb",
-  
+
   socials: {
+    linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
     github: "https://github.com/amanupadhyay2030-rgb",
-    linkedin: "",
-    email: "",
-    twitter: "",
+    instagram: "", // e.g. "https://www.instagram.com/your-handle"
   },
 
-  // Resume download path or URL. If empty, the Download Resume button is automatically hidden.
+  // Path or URL to resume PDF (put file in /public and use "./resume.pdf"). "" hides the button.
   resume: "",
 
-  // No fake statistics. If empty, statistics section is hidden.
-  stats: [],
-
-  profileCard: {
-    name: "Abhishek Upadhyay",
-    role: "Software Developer",
-    focus: "Web & Backend Development",
-    interests: ["Web Development", "Backend Development", "IoT Development", "LMS Development", "Automation"],
-    location: "India",
-  },
-
-  aboutNarrative: `Abhishek Upadhyay is a software developer focused on building practical, reliable, and user-centered digital applications. With hands-on technical work spanning Core PHP and MySQL backends, Python automation scripts, IoT microcontroller telemetry, and custom LMS integrations, he specializes in delivering real-world software platforms like recruitment portals and educational systems.`,
+  about: [
+    "I'm a software developer focused on building practical, dependable and user-centred applications. My work spans Core PHP and MySQL backends, WordPress-based learning platforms, Python automation and IoT telemetry.",
+    "I enjoy owning a product end to end — from understanding the requirement and designing the database, to writing clean modular code, testing edge cases and shipping it to production.",
+  ],
 
   focusAreas: [
     "Web Development",
-    "Backend Development",
-    "Core PHP & MySQL (PDO)",
-    "IoT Development",
-    "LMS Development (WordPress / Tutor LMS)",
-    "Automation & Scripting (Python)",
+    "Backend Systems",
+    "LMS Platforms",
+    "Automation",
+    "IoT",
     "Cloud (AWS)",
   ],
 
-  // Education information. Left empty if unverified to prevent fabrication.
-  education: [],
+  // Only real, verifiable facts.
+  facts: [
+    { label: "Based in", value: "India" },
+    { label: "Focus", value: "Web & Backend" },
+    { label: "Stack", value: "PHP · MySQL · Python · JS" },
+    { label: "Status", value: "Open to work" },
+  ],
 };

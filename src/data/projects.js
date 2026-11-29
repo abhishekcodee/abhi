@@ -112,6 +112,75 @@ export const PROJECTS_DATA = [
         "Structuring course navigation for complex multi-part technical training modules while maintaining fast page performance."
       ]
     }
+  },
+  {
+    id: "python-iot-automation",
+    featured: false,
+    title: "Python Automation & IoT Telemetry",
+    status: "private",
+    category: "Automation",
+    subCategory: "Scripts & Hardware Integration",
+    shortDescription: "Python automation scripts for data parsing and background task execution, along with IoT projects that read microcontroller sensor data and log it for monitoring.",
+    technologies: ["Python", "IoT", "MySQL", "Git"],
+    highlights: [
+      "Automation scripts for repetitive data-handling tasks",
+      "Microcontroller telemetry capture and logging",
+      "Structured storage of readings in MySQL"
+    ],
+    github: "",
+    liveDemo: ""
+  },
+  {
+    id: "billing-app",
+    featured: false,
+    title: "Billing & Invoice Manager",
+    status: "github",
+    category: "Web",
+    subCategory: "Web Application",
+    shortDescription: "A web-based billing and invoice tool for creating itemised bills, calculating totals and producing printable invoices.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    highlights: ["Itemised bill entry", "Automatic totals", "Print-ready invoice layout"],
+    github: "https://github.com/amanupadhyay2030-rgb/Bill",
+    liveDemo: ""
+  },
+  {
+    id: "water-consumption-reports",
+    featured: false,
+    title: "Water Consumption Reports",
+    status: "github",
+    category: "Reports",
+    subCategory: "Tracking & Reporting",
+    shortDescription: "A reporting interface for tracking water consumption readings and presenting them as clear, structured reports.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    highlights: ["Consumption tracking", "Structured report views", "Printable output"],
+    github: "https://github.com/amanupadhyay2030-rgb/waterConjumptionReports",
+    liveDemo: ""
+  },
+  {
+    id: "pf-reports",
+    featured: false,
+    title: "PF Reports",
+    status: "github",
+    category: "Reports",
+    subCategory: "Data Reporting Module",
+    shortDescription: "A report-generation module that organises records into formatted, easy-to-read reports.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    highlights: ["Formatted report generation", "Clean tabular layouts"],
+    github: "https://github.com/amanupadhyay2030-rgb/pf_Reports",
+    liveDemo: ""
+  },
+  {
+    id: "ui-components",
+    featured: false,
+    title: "UI Components Library",
+    status: "github",
+    category: "Frontend",
+    subCategory: "Interface Building Blocks",
+    shortDescription: "Reusable interface layouts and components — including modular footer designs — built for quick reuse across web projects.",
+    technologies: ["HTML", "CSS"],
+    highlights: ["Reusable layouts", "Modular footer components", "Responsive design"],
+    github: "https://github.com/amanupadhyay2030-rgb/ui",
+    liveDemo: ""
   }
 ];
 
