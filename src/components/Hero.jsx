@@ -16,7 +16,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="top" className="noise relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16">
+    <section id="top" className="noise relative flex min-h-[100svh] items-center overflow-hidden pt-20 pb-12 md:pt-24 md:pb-16">
       <div className="grid-fade absolute inset-0" />
       <div className="absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gold/[0.07] blur-[120px]" />
       <div className="absolute -bottom-40 right-0 h-[400px] w-[500px] rounded-full bg-steel/[0.08] blur-[120px]" />
@@ -91,11 +91,11 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.55, ease }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
           >
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ink transition-all hover:bg-gold-soft hover:shadow-[0_10px_40px_-10px_rgba(201,164,106,0.7)]"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-ink transition-all hover:bg-gold-soft hover:shadow-[0_10px_40px_-10px_rgba(201,164,106,0.7)]"
             >
               View my work
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -104,7 +104,7 @@ export function Hero() {
               <a
                 href={PROFILE.resume}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 text-sm font-medium text-fg transition-colors hover:border-gold/60 hover:text-gold"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-7 py-3.5 text-sm font-medium text-fg transition-colors hover:border-gold/60 hover:text-gold"
               >
                 <Download size={16} /> Download résumé
               </a>
@@ -133,7 +133,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.2, ease }}
-          className="relative order-1 mx-auto aspect-square w-full max-w-[340px] sm:max-w-[440px] lg:order-2 lg:max-w-[520px]"
+          className="relative order-1 mx-auto mb-6 aspect-square w-full max-w-[300px] sm:max-w-[440px] lg:mb-0 lg:order-2 lg:max-w-[520px]"
         >
           <Suspense fallback={null}>
             <HeroScene />
@@ -148,8 +148,8 @@ export function Hero() {
                 fetchPriority="high"
               />
             </div>
-            <div className="absolute -right-4 bottom-[6%] rounded-full border border-line bg-panel/90 px-4 py-2 text-xs text-fg shadow-xl backdrop-blur sm:-right-10">
-              <span className="text-gold">●</span> IoT Developer · Absolute Motion
+            <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-panel/90 px-4 py-2 text-xs text-fg shadow-xl backdrop-blur lg:-right-10 lg:bottom-[6%] lg:left-auto lg:translate-x-0">
+              <span className="text-gold">●</span> Software Developer · Absolute Motion
             </div>
           </div>
         </motion.div>

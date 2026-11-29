@@ -8,11 +8,11 @@ export const PROFILE = {
   lastName: "Upadhyay",
   initials: "AU",
   role: "Software Developer",
-  roles: ["Software Developer", "Full Stack Developer", "IoT Developer", "Python & Automation"],
+  roles: ["Software Developer", "Full Stack Developer", "Backend & APIs", "Python & Automation"],
   headline:
     "I build full-stack web applications, HR systems and Python automation tools — from database design and REST APIs to secure authentication and deployment.",
   statusBadge: "Open to opportunities",
-  currentRole: "IoT Developer at Absolute Motion Pvt. Ltd.",
+  currentRole: "Software Developer at Absolute Motion Pvt. Ltd.",
   location: "Mumbai, India",
 
   email: "amanupadhyay2030@gmail.com",
@@ -28,7 +28,7 @@ export const PROFILE = {
   resume: "./Abhishek_Upadhyay_Resume.pdf",
 
   about: [
-    "I'm a Software Developer with over a year at Absolute Motion Pvt. Ltd. — first as a Software Intern, now as an IoT Developer — building full-stack web applications, HR systems and Python automation tools.",
+    "I'm a Software Developer with over a year at Absolute Motion Pvt. Ltd. — first as a Software Intern, now as a Software Developer — building full-stack web applications, HR systems and Python automation tools.",
     "I work hands-on with Python, PHP, JavaScript, Node.js, MySQL and Firebase Firestore: designing schemas, writing REST APIs, implementing authentication (email OTP, role-based access) and deploying on Vercel, Render and Hostinger. I'm looking for Software Developer, Full Stack, Backend, Python, PHP or IoT roles in Mumbai or remote.",
   ],
 
@@ -43,7 +43,7 @@ export const PROFILE = {
 
   facts: [
     { label: "Experience", value: "1+ year, industry" },
-    { label: "Currently", value: "IoT Developer" },
+    { label: "Currently", value: "Software Developer" },
     { label: "Education", value: "B.Sc. IT · CGPA 7.8" },
     { label: "Based in", value: "Mumbai, India" },
   ],

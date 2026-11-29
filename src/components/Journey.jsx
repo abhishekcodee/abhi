@@ -7,7 +7,7 @@ import { Section } from './Section';
 export function Journey() {
   return (
     <Section id="experience" eyebrow="Experience" title="Where I've been building." intro="Industry experience shipping internal tools, HR systems and IoT solutions.">
-      <ol className="relative border-l border-line pl-8 md:pl-12">
+      <ol className="relative border-l border-line pl-6 md:pl-12">
         {EXPERIENCE.map((j, i) => (
           <motion.li
             key={j.id}
@@ -15,9 +15,9 @@ export function Journey() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6, delay: i * 0.08 }}
-            className="relative pb-14 last:pb-0"
+            className="relative pb-12 last:pb-0 md:pb-14"
           >
-            <span className="absolute top-1.5 -left-[39px] grid h-4 w-4 place-items-center rounded-full border border-gold bg-ink md:-left-[55px]">
+            <span className="absolute top-1.5 -left-[33px] grid h-4 w-4 place-items-center rounded-full border border-gold bg-ink md:-left-[55px]">
               <span className={`h-1.5 w-1.5 rounded-full bg-gold ${j.current ? 'animate-pulse' : ''}`} />
             </span>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
@@ -27,7 +27,7 @@ export function Journey() {
             <p className="mt-1 flex items-center gap-2 text-muted"><Briefcase size={14} /> {j.company}</p>
             <ul className="mt-5 max-w-3xl space-y-3">
               {j.highlights.map((h) => (
-                <li key={h} className="flex gap-3 leading-relaxed text-fg/80"><span className="text-gold">—</span>{h}</li>
+                <li key={h} className="flex gap-3 text-[15px] leading-relaxed text-fg/80 md:text-base"><span className="text-gold">—</span>{h}</li>
               ))}
             </ul>
             {j.technologies.length > 0 && (
@@ -41,7 +41,7 @@ export function Journey() {
         ))}
       </ol>
 
-      <div className="mt-24">
+      <div className="mt-16 md:mt-24">
         <h3 className="mb-8 flex items-center gap-3 font-display text-2xl text-fg md:text-3xl">
           <GraduationCap className="text-gold" /> Education
         </h3>
@@ -63,9 +63,10 @@ export function Journey() {
         </div>
       </div>
 
-      <div className="mt-24">
+      <div className="mt-16 md:mt-24">
         <h3 className="mb-10 font-display text-2xl text-fg md:text-3xl">How I work</h3>
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <p className="-mt-6 mb-5 text-xs text-muted sm:hidden">Swipe →</p>
+        <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-px sm:overflow-hidden sm:rounded-2xl sm:border sm:border-line sm:bg-line sm:px-0 sm:pb-0 lg:grid-cols-5">
           {PROJECT_LIFECYCLE.map((s, i) => (
             <motion.div
               key={s.step}
@@ -73,7 +74,7 @@ export function Journey() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group bg-ink p-6 transition-colors hover:bg-panel"
+              className="group w-[78%] shrink-0 snap-start rounded-2xl border border-line bg-ink p-6 transition-colors hover:bg-panel sm:w-auto sm:rounded-none sm:border-0"
             >
               <p className="font-display text-4xl text-gold/40 transition-colors group-hover:text-gold">{s.step}</p>
               <p className="mt-4 text-sm font-medium text-fg">{s.phase}</p>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { GITHUB_REPOS } from '../data/github';
@@ -9,6 +10,7 @@ const LANG_COLOR = { Python: '#3572A5', TypeScript: '#3178c6', JavaScript: '#f1e
 
 export function GitHubRepos() {
   const base = `https://github.com/${PROFILE.githubUsername}`;
+  const [showAll, setShowAll] = useState(false);
   return (
     <Section
       id="github"
@@ -24,7 +26,7 @@ export function GitHubRepos() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: (i % 3) * 0.06 }}
-            className="card group flex flex-col p-6 transition-all hover:-translate-y-1 hover:border-gold/30"
+            className={`card group flex-col p-5 transition-all hover:-translate-y-1 hover:border-gold/30 sm:p-6 ${i >= 6 && !showAll ? 'hidden sm:flex' : 'flex'}`}
           >
             <div className="flex items-start justify-between gap-3">
               <GithubIcon className="h-5 w-5 shrink-0 text-muted transition-colors group-hover:text-gold" />
@@ -54,11 +56,20 @@ export function GitHubRepos() {
         ))}
       </div>
 
+      {!showAll && GITHUB_REPOS.length > 6 && (
+        <button
+          onClick={() => setShowAll(true)}
+          className="mt-5 w-full rounded-full border border-line py-3.5 text-sm font-medium text-fg transition-colors hover:border-gold/60 hover:text-gold sm:hidden"
+        >
+          Show {GITHUB_REPOS.length - 6} more projects
+        </button>
+      )}
+
       <a
         href={base}
         target="_blank"
         rel="noreferrer"
-        className="card group mt-10 flex flex-col items-start justify-between gap-6 p-8 transition-colors hover:border-gold/40 md:flex-row md:items-center md:p-10"
+        className="card group mt-8 flex flex-col items-start justify-between gap-5 p-6 md:mt-10 md:gap-6 md:p-8 transition-colors hover:border-gold/40 md:flex-row md:items-center md:p-10"
       >
         <div className="flex items-center gap-5">
           <GithubIcon className="h-10 w-10 text-fg" />

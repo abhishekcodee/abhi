@@ -15,7 +15,7 @@ export function Skills() {
       title="Tools I use to build dependable software."
       intro="A practical stack chosen for shipping real products — from database schema to the final pixel."
     >
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {SKILLS_CATEGORIES.map((cat, idx) => {
           const Icon = ICONS[cat.icon] ?? Code2;
           return (
@@ -26,15 +26,20 @@ export function Skills() {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: idx * 0.06 }}
             >
-              <TiltCard max={6} className="card p-7 transition-colors hover:border-gold/30">
-                <div className="mb-6 flex items-center justify-between" style={{ transform: 'translateZ(30px)' }}>
-                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-gold/30 bg-gold/[0.06] text-gold">
+              <TiltCard max={6} className="card p-5 transition-colors hover:border-gold/30 sm:p-7">
+                <div className="mb-4 flex items-center justify-between sm:mb-6" style={{ transform: 'translateZ(30px)' }}>
+                  <span className="grid h-10 w-10 place-items-center rounded-xl sm:h-12 sm:w-12 border border-gold/30 bg-gold/[0.06] text-gold">
                     <Icon size={20} />
                   </span>
                   <span className="font-mono text-xs text-muted">0{idx + 1}</span>
                 </div>
-                <h3 className="mb-5 font-display text-xl text-fg">{cat.title}</h3>
-                <ul className="space-y-4">
+                <h3 className="mb-4 font-display text-xl text-fg sm:mb-5">{cat.title}</h3>
+                <div className="flex flex-wrap gap-2 sm:hidden">
+                  {cat.skills.map((s) => (
+                    <span key={s.name} className="rounded-full border border-line px-3 py-1 text-sm text-fg/85">{s.name}</span>
+                  ))}
+                </div>
+                <ul className="hidden space-y-4 sm:block">
                   {cat.skills.map((s) => (
                     <li key={s.name}>
                       <p className="text-sm font-medium text-fg">{s.name}</p>
@@ -48,7 +53,7 @@ export function Skills() {
         })}
       </div>
 
-      <div className="relative mt-16 overflow-hidden border-y border-line py-5 [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
+      <div className="relative mt-12 overflow-hidden md:mt-16 border-y border-line py-5 [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
         <div className="animate-marquee flex w-max gap-10 whitespace-nowrap">
           {[...all, ...all].map((s, i) => (
             <span key={i} className="flex items-center gap-10 font-display text-xl text-fg/40">

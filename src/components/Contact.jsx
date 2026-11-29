@@ -6,7 +6,6 @@ import { Section, fadeUp } from './Section';
 import { TiltCard } from './TiltCard';
 import portrait from '../assets/images/portrait-formal.webp';
 
-const HANDLE = (href) => href.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 export function Contact() {
   return (
@@ -16,39 +15,39 @@ export function Contact() {
       title={<>Let's build something <span className="text-gold-gradient">meaningful</span> together.</>}
       intro="Whether it's a full-time role, a freelance project or a quick question — my inbox is open. The fastest way to reach me is through the channels below."
     >
-      <div className="grid items-stretch gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex flex-col gap-4">
-          {SOCIAL_LINKS.map(({ key, label, href, Icon }) => (
+      <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="flex min-w-0 flex-col gap-3 md:gap-4">
+          {SOCIAL_LINKS.map(({ key, label, href, Icon, display }) => (
             <a
               key={key}
               href={href}
               target={key === 'email' ? undefined : '_blank'}
               rel="noreferrer"
-              className="card group flex items-center gap-5 p-5 transition-all hover:border-gold/40 md:p-6"
+              className="card group flex items-center gap-4 p-4 transition-all hover:border-gold/40 md:gap-5 md:p-6"
             >
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-line text-fg transition-colors group-hover:border-gold/50 group-hover:text-gold">
-                <Icon className="h-6 w-6" />
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border md:h-14 md:w-14 md:rounded-2xl border-line text-fg transition-colors group-hover:border-gold/50 group-hover:text-gold">
+                <Icon className="h-5 w-5 md:h-6 md:w-6" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-xs uppercase tracking-[0.2em] text-muted">{label}</span>
-                <span className="mt-1 block truncate text-lg text-fg">{HANDLE(href)}</span>
+                <span className="block text-[11px] uppercase tracking-[0.2em] text-muted">{label}</span>
+                <span className="mt-0.5 block truncate text-sm text-fg min-[400px]:text-[15px] md:text-lg">{display}</span>
               </span>
-              <ArrowUpRight className="shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
+              <ArrowUpRight size={20} className="hidden shrink-0 sm:block text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
             </a>
           ))}
-          <div className="card mt-2 p-6 md:p-7">
+          <div className="card mt-2 p-5 md:p-7">
             <p className="text-xs uppercase tracking-[0.2em] text-gold">Currently open to</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {['Software Developer roles', 'Full Stack / Backend roles', 'Python & PHP development', 'IoT Developer roles'].map((t) => (
+              {['Software Developer roles', 'Full Stack / Backend roles', 'Python & PHP development', 'IoT & automation projects'].map((t) => (
                 <li key={t} className="flex items-center gap-3 text-fg/85">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" /> {t}
                 </li>
               ))}
             </ul>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+            <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-muted">Based in {PROFILE.location} · Mumbai or remote.</p>
               {PROFILE.resume && (
-                <a href={PROFILE.resume} download className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-ink hover:bg-gold-soft">
+                <a href={PROFILE.resume} download className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-ink hover:bg-gold-soft">
                   <Download size={15} /> Résumé (PDF)
                 </a>
               )}
@@ -56,7 +55,7 @@ export function Contact() {
           </div>
         </motion.div>
 
-        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="mx-auto w-full max-w-xs lg:max-w-none">
+        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="hidden min-w-0 lg:block">
           <TiltCard className="card flex h-full flex-col items-center justify-center overflow-hidden px-8 py-12 text-center">
             <div className="absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
             <div className="relative" style={{ transform: 'translateZ(50px)' }}>

@@ -3,10 +3,10 @@ import { PROFILE } from '../config/profile';
 import { GithubIcon, InstagramIcon, LinkedinIcon } from './Icons';
 
 export const SOCIAL_LINKS = [
-  { key: 'linkedin', label: 'LinkedIn', href: PROFILE.socials.linkedin, Icon: LinkedinIcon },
-  { key: 'github', label: 'GitHub', href: PROFILE.socials.github, Icon: GithubIcon },
-  { key: 'instagram', label: 'Instagram', href: PROFILE.socials.instagram, Icon: InstagramIcon },
-  { key: 'email', label: 'Email', href: PROFILE.email ? `mailto:${PROFILE.email}` : '', Icon: Mail },
+  { key: 'linkedin', label: 'LinkedIn', href: PROFILE.socials.linkedin, Icon: LinkedinIcon, display: 'Connect with me' },
+  { key: 'github', label: 'GitHub', href: PROFILE.socials.github, Icon: GithubIcon, display: `@${PROFILE.githubUsername}` },
+  { key: 'instagram', label: 'Instagram', href: PROFILE.socials.instagram, Icon: InstagramIcon, display: 'Follow along' },
+  { key: 'email', label: 'Email', href: PROFILE.email ? `mailto:${PROFILE.email}` : '', Icon: Mail, display: PROFILE.email },
 ].filter((s) => s.href);
 
 export function Socials({ className = '' }) {

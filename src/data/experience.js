@@ -3,7 +3,7 @@ export const EXPERIENCE = [
   {
     id: "amp-iot",
     company: "Absolute Motion Private Limited",
-    title: "IoT Developer",
+    title: "Software Developer",
     period: "Nov 2025 – Present",
     current: true,
     highlights: [
@@ -20,7 +20,7 @@ export const EXPERIENCE = [
     title: "Software Intern",
     period: "Aug 2025 – Oct 2025",
     highlights: [
-      "Contributed to internal software development tasks and learned the company's tools and workflows during a 3-month internship, before moving into the IoT Developer role.",
+      "Contributed to internal software development tasks and learned the company's tools and workflows during a 3-month internship, before moving into a full-time developer role.",
     ],
     technologies: [],
   },

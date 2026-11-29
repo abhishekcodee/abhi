@@ -31,10 +31,10 @@ function FeaturedProject({ p, index, onOpen }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="grid items-center gap-10 lg:grid-cols-2"
+      className="grid grid-cols-1 items-center gap-6 md:gap-10 lg:grid-cols-2"
     >
       {/* 3D "device" mock built from the project's real feature list */}
-      <div className={reverse ? 'lg:order-2' : ''}>
+      <div className={`order-2 min-w-0 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}>
         <TiltCard max={8} className="card overflow-hidden p-0">
           <div className="flex items-center gap-2 border-b border-line px-5 py-3.5">
             <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -42,12 +42,12 @@ function FeaturedProject({ p, index, onOpen }) {
             <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
             <span className="ml-3 truncate font-mono text-xs text-muted">{p.id}</span>
           </div>
-          <div className="relative p-7" style={{ transformStyle: 'preserve-3d' }}>
+          <div className="relative p-5 sm:p-7" style={{ transformStyle: 'preserve-3d' }}>
             <div className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-gold/10 blur-3xl" />
             <p className="font-mono text-xs text-gold">// {p.subCategory}</p>
             <div className="mt-5 grid gap-3" style={{ transform: 'translateZ(40px)' }}>
-              {p.highlights.slice(0, 5).map((h) => (
-                <div key={h} className="flex items-start gap-3 rounded-xl border border-line bg-ink/60 px-4 py-3 text-sm text-fg/90">
+              {p.highlights.slice(0, 5).map((h, hi) => (
+                <div key={h} className={`flex items-start gap-3 rounded-xl border border-line bg-ink/60 px-4 py-3 text-sm text-fg/90 ${hi > 2 ? 'hidden sm:flex' : ''}`}>
                   <Check size={16} className="mt-0.5 shrink-0 text-gold" />
                   {h}
                 </div>
@@ -57,20 +57,21 @@ function FeaturedProject({ p, index, onOpen }) {
         </TiltCard>
       </div>
 
-      <div className={reverse ? 'lg:order-1' : ''}>
-        <div className="mb-4 flex items-center gap-3">
+      <div className={`order-1 min-w-0 ${reverse ? 'lg:order-1' : 'lg:order-2'}`}>
+        <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="font-mono text-sm text-gold">0{index + 1}</span>
-          <span className="h-px w-10 bg-line" />
+          <span className="h-px w-8 bg-line" />
           <span className="text-xs uppercase tracking-[0.2em] text-muted">{p.category}</span>
+          <span className="ml-auto"><StatusTag status={p.status} /></span>
         </div>
-        <h3 className="font-display text-3xl leading-tight text-fg md:text-4xl">{p.title}</h3>
-        <p className="mt-5 leading-relaxed text-muted">{p.shortDescription}</p>
+        <h3 className="font-display text-[1.75rem] leading-tight text-fg md:text-4xl">{p.title}</h3>
+        <p className="mt-4 text-[15px] leading-relaxed text-muted md:mt-5 md:text-base">{p.shortDescription}</p>
         <div className="mt-6 flex flex-wrap gap-2">
           {p.technologies.map((t) => (
             <span key={t} className="rounded-md bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-fg/75">{t}</span>
           ))}
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-7 flex flex-wrap items-center gap-3 md:mt-8 md:gap-4">
           {p.caseStudy && (
             <button
               onClick={() => onOpen(p)}
@@ -90,7 +91,6 @@ function FeaturedProject({ p, index, onOpen }) {
             </a>
           )}
         </div>
-        <div className="mt-5"><StatusTag status={p.status} /></div>
       </div>
     </motion.article>
   );
@@ -109,7 +109,7 @@ function ProjectCard({ p, index }) {
       <TiltCard max={7} className="card group transition-colors hover:border-gold/30">
         <Wrapper
           {...(href ? { href, target: '_blank', rel: 'noreferrer' } : {})}
-          className="flex h-full flex-col p-7"
+          className="flex h-full flex-col p-6 md:p-7"
         >
           <div className="mb-6 flex items-start justify-between">
             <StatusTag status={p.status} />
@@ -141,7 +141,7 @@ export function Projects() {
       title="Projects built for real users."
       intro="Production systems used by students, employees and administrators — from recruitment portals and HRMS to data dashboards and automation."
     >
-      <div className="space-y-28">
+      <div className="space-y-20 md:space-y-28">
         {featured.map((p, i) => (
           <FeaturedProject key={p.id} p={p} index={i} onOpen={setOpen} />
         ))}
@@ -149,7 +149,7 @@ export function Projects() {
 
       {others.length > 0 && (
         <>
-          <h3 className="mt-32 mb-10 font-display text-2xl text-fg md:text-3xl">More projects</h3>
+          <h3 className="mt-20 mb-8 font-display text-2xl text-fg md:mt-32 md:mb-10 md:text-3xl">More projects</h3>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {others.map((p, i) => <ProjectCard key={p.id} p={p} index={i} />)}
           </div>
