@@ -4,7 +4,7 @@ import { PROFILE } from '../config/profile';
 import { SOCIAL_LINKS } from './Socials';
 import { Section, fadeUp } from './Section';
 import { TiltCard } from './TiltCard';
-import casualPhoto from '../assets/images/portrait-casual.webp';
+import portrait from '../assets/images/portrait-formal.webp';
 
 const HANDLE = (href) => href.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
@@ -57,11 +57,16 @@ export function Contact() {
         </motion.div>
 
         <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="mx-auto w-full max-w-xs lg:max-w-none">
-          <TiltCard className="overflow-hidden rounded-[1.75rem] border border-line">
-            <img src={casualPhoto} alt={`${PROFILE.name}, off the clock`} loading="lazy" className="aspect-[4/5] h-full w-full object-cover" />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/60 to-transparent p-6 pt-24" style={{ transform: 'translateZ(40px)' }}>
-              <p className="font-display text-xl text-fg">Beyond the code</p>
-              <p className="text-sm text-muted">Curious, consistent and always learning.</p>
+          <TiltCard className="card flex h-full flex-col items-center justify-center overflow-hidden px-8 py-12 text-center">
+            <div className="absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
+            <div className="relative" style={{ transform: 'translateZ(50px)' }}>
+              <div className="animate-spin-slow absolute -inset-3 rounded-full border border-dashed border-gold/30" />
+              <img src={portrait} alt={PROFILE.name} loading="lazy" className="h-48 w-48 rounded-full border border-gold/40 object-cover shadow-[0_0_0_6px_rgba(7,11,20,0.9)] md:h-56 md:w-56" />
+            </div>
+            <div style={{ transform: 'translateZ(30px)' }}>
+              <p className="mt-8 font-display text-2xl text-fg">{PROFILE.name}</p>
+              <p className="mt-1 text-sm text-gold">{PROFILE.role}</p>
+              <p className="mt-4 text-sm text-muted">{PROFILE.currentRole}</p>
             </div>
           </TiltCard>
         </motion.div>
