@@ -1,25 +1,15 @@
 /**
- * REAL PROJECTS ONLY
- * 
- * CORE RULE — NO FAKE INFORMATION:
- * Only display projects and features actually implemented.
- * Do not invent fake URLs, fake performance numbers, or fake client reviews.
- * 
- * Project Status System:
- * - 'live': Real publicly accessible URL exists in liveDemo
- * - 'github': Real public GitHub repo URL exists in github
- * - 'private': Project exists but source code/system is private
- * - 'in-development': Active ongoing project
- * - 'archived': Completed legacy project
+ * PROJECTS — taken from the résumé and GitHub (github.com/abhishekcodee).
+ * featured: true  → large layout with feature list (and case study if provided)
+ * status: 'live' | 'github' | 'development' | 'private'
  */
-
 export const PROJECTS_DATA = [
   {
     id: "prayas-recruitment-portal",
     featured: true,
     isFlagship: true,
     title: "PRAYAS Student Recruitment Portal",
-    status: "private",
+    status: "development",
     category: "Web",
     subCategory: "Core PHP & MySQL Recruitment System",
     shortDescription: "A full-stack recruitment portal managing candidate registration, profiles, resume uploads, interactive resume building, webcam photo capture, video intros, timed aptitude examinations, auto-graded exam results, candidate management, notifications, and PDF resume generation.",
@@ -33,14 +23,15 @@ export const PROJECTS_DATA = [
       "XAMPP"
     ],
     highlights: [
-      "Candidate Registration & Login Authentication",
+      "Candidate Registration, Login & OTP Verification",
       "Candidate Profile & Interactive Resume Builder",
       "Webcam Photo Capture & Video Introduction Upload",
+      "MySQL schema for profiles, exam attempts, resumes & submissions",
       "Timed Aptitude Examination Engine with Instant Results",
       "Admin Dashboard for Candidate Roster & Evaluation",
       "System Notifications & Resume PDF Generation"
     ],
-    github: "", // Empty string hides GitHub button automatically
+    github: "https://github.com/abhishekcodee/student-portal",
     liveDemo: "", // Empty string hides Live Demo button automatically
     screenshots: [
       // Add real screenshot objects here when available:
@@ -52,7 +43,7 @@ export const PROJECTS_DATA = [
       solution: "Engineered a consolidated web portal built on Core PHP and secure PDO MySQL database operations. The platform digitizes applicant registration, offers a built-in resume builder with PDF rendering, captures applicant photo/video credentials, and automates timed exam proctoring with instant evaluation.",
       technologies: ["Core PHP", "MySQL", "PDO", "HTML", "CSS", "JavaScript", "XAMPP"],
       features: [
-        { name: "Candidate Registration & Login", desc: "Account creation and authentication for candidates." },
+        { name: "Registration, Login & OTP", desc: "Account creation with OTP verification for candidates." },
         { name: "Candidate Profile Management", desc: "Structured profile forms for candidate details and contact info." },
         { name: "Resume Upload & Resume Builder", desc: "Support for uploading existing resumes or building standardized resumes interactively." },
         { name: "Webcam Photo Capture & Video Intro", desc: "Browser Media API integration for live photo capture and video introduction uploads." },
@@ -70,116 +61,103 @@ export const PROJECTS_DATA = [
     }
   },
   {
-    id: "prayas-automation-academy",
+    id: "hrms",
     featured: true,
-    isFlagship: true,
+    title: "HRMS — Employee Management System",
+    status: "github",
+    category: "Full Stack · PWA",
+    subCategory: "Firebase Firestore · Email/Password Auth · PWA",
+    shortDescription: "The company HRMS for Absolute Motion, built as a Firebase-based progressive web app — employee records, attendance tracking and leave management with administrative dashboards and role-based access control.",
+    technologies: ["Firebase Firestore", "Firebase Auth", "PWA", "JavaScript"],
+    highlights: [
+      "Employee records management",
+      "Attendance tracking module",
+      "Leave management workflow",
+      "Administrative dashboards",
+      "Role-based authentication & access control"
+    ],
+    github: "https://github.com/abhishekcodee/HRMS",
+    liveDemo: ""
+  },
+  {
+    id: "iti-student-dashboard",
+    featured: true,
+    title: "PRAYAS ITI Student Dashboard",
+    status: "github",
+    category: "Full Stack · Data",
+    subCategory: "PHP REST API · MySQL (PDO) · Python import tool",
+    shortDescription: "A student database and placement dashboard managing 1,200+ ITI student records, with multi-filter search, CSV export, a PHP REST API and a Python Excel-to-MySQL bulk import tool.",
+    technologies: ["PHP", "MySQL (PDO)", "JavaScript", "Python"],
+    highlights: [
+      "1,200+ ITI student records managed",
+      "Multi-filter search: trade, year, district, institute, SSC/HSC %",
+      "CSV export of filtered results",
+      "PHP REST API with PDO prepared statements + API & security test scripts",
+      "Python Excel-to-MySQL bulk import tool"
+    ],
+    github: "https://github.com/abhishekcodee/ITI-Students-Dashboard",
+    liveDemo: ""
+  },
+  {
+    id: "fixflow",
+    featured: true,
+    title: "Fixflow",
+    status: "live",
+    category: "Full Stack",
+    subCategory: "Vite · Node.js · MySQL",
+    shortDescription: "A smart issue tracking and project management tool to report bugs, manage tasks, track progress and streamline team collaboration — with secure login and email OTP verification.",
+    technologies: ["Vite", "Node.js", "MySQL", "Gmail SMTP", "Vercel", "Render"],
+    highlights: [
+      "Vite front end with Node.js backend and MySQL database",
+      "Account creation and secure login",
+      "Email OTP verification via Gmail SMTP",
+      "Front end on Vercel, backend on Render"
+    ],
+    github: "https://github.com/abhishekcodee/Fixflow",
+    liveDemo: "https://fixflow-bdhv.vercel.app"
+  },
+  {
+    id: "fellowship",
+    featured: false,
+    title: "Fellowship Management System",
+    status: "private",
+    category: "Full Stack",
+    shortDescription: "A multi-course fellowship platform with separate admin and student dashboards, course and module management, enrolment and progress tracking.",
+    technologies: ["Full Stack", "Database", "Dashboards"],
+    github: "",
+    liveDemo: ""
+  },
+  {
+    id: "absolute-motion-site",
+    featured: false,
+    title: "Absolute Motion Website",
+    status: "live",
+    category: "Company Website",
+    shortDescription: "Designed and built the company's official website — live and maintained as its public web presence.",
+    technologies: ["HTML", "CSS", "JavaScript", "WordPress"],
+    github: "",
+    liveDemo: "https://absolutemotion.in"
+  },
+  {
+    id: "prayas-automation-academy",
+    featured: false,
     title: "PRAYAS – The Automation Academy",
-    status: "private",
-    category: "LMS",
-    subCategory: "WordPress & Tutor LMS E-Learning Portal",
-    shortDescription: "An industrial automation e-learning platform delivering structured course content, Tutor LMS lesson navigation, interactive video learning, progress tracking, and student quiz assessments.",
-    technologies: [
-      "WordPress",
-      "PHP",
-      "Tutor LMS",
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    highlights: [
-      "WordPress & Tutor LMS E-Learning Integration",
-      "Industrial Automation Course Catalog & Lesson Delivery",
-      "Student Progress Tracking & Course Navigation",
-      "Interactive Quiz Assessments & Evaluation",
-      "Responsive Layout for Desktop & Mobile Learning"
-    ],
-    github: "",
-    liveDemo: "",
-    screenshots: [],
-    caseStudy: {
-      overview: "PRAYAS – The Automation Academy is a specialized online learning platform focused on delivering industrial automation technical courses and workforce training.",
-      problem: "Engineering students and automation technicians needed a centralized portal to access structured course modules, video lectures, and self-assessment quizzes.",
-      solution: "Configured and customized a WordPress platform powered by Tutor LMS, implementing custom PHP styling, structured course taxonomies, lesson progress indicators, and automated quiz evaluation.",
-      technologies: ["WordPress", "PHP", "Tutor LMS", "HTML", "CSS", "JavaScript"],
-      features: [
-        { name: "Course Curriculum Management", desc: "Organized module hierarchies for industrial automation topics." },
-        { name: "Tutor LMS Lesson Delivery", desc: "Video and text lesson player with course completion markers." },
-        { name: "Quiz Assessment Engine", desc: "Interactive student self-evaluations and test tracking." },
-        { name: "Student Progress Dashboard", desc: "Personalized dashboard tracking enrolled courses and progress percentage." }
-      ],
-      development: "Developed by customizing WordPress theme templates and extending Tutor LMS hooks using PHP and responsive CSS.",
-      challenges: [
-        "Structuring course navigation for complex multi-part technical training modules while maintaining fast page performance."
-      ]
-    }
-  },
-  {
-    id: "python-iot-automation",
-    featured: false,
-    title: "Python Automation & IoT Telemetry",
-    status: "private",
-    category: "Automation",
-    subCategory: "Scripts & Hardware Integration",
-    shortDescription: "Python automation scripts for data parsing and background task execution, along with IoT projects that read microcontroller sensor data and log it for monitoring.",
-    technologies: ["Python", "IoT", "MySQL", "Git"],
-    highlights: [
-      "Automation scripts for repetitive data-handling tasks",
-      "Microcontroller telemetry capture and logging",
-      "Structured storage of readings in MySQL"
-    ],
+    status: "live",
+    category: "Training Website",
+    shortDescription: "A responsive training website for industrial automation and workforce skill development, with PLC, robotics and SCADA course content — built and deployed to web hosting.",
+    technologies: ["HTML", "CSS", "JavaScript"],
     github: "",
     liveDemo: ""
   },
   {
-    id: "billing-app",
+    id: "card-generator",
     featured: false,
-    title: "Billing & Invoice Manager",
-    status: "github",
-    category: "Web",
-    subCategory: "Web Application",
-    shortDescription: "A web-based billing and invoice tool for creating itemised bills, calculating totals and producing printable invoices.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    highlights: ["Itemised bill entry", "Automatic totals", "Print-ready invoice layout"],
-    github: "https://github.com/amanupadhyay2030-rgb/Bill",
-    liveDemo: ""
-  },
-  {
-    id: "water-consumption-reports",
-    featured: false,
-    title: "Water Consumption Reports",
-    status: "github",
-    category: "Reports",
-    subCategory: "Tracking & Reporting",
-    shortDescription: "A reporting interface for tracking water consumption readings and presenting them as clear, structured reports.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    highlights: ["Consumption tracking", "Structured report views", "Printable output"],
-    github: "https://github.com/amanupadhyay2030-rgb/waterConjumptionReports",
-    liveDemo: ""
-  },
-  {
-    id: "pf-reports",
-    featured: false,
-    title: "PF Reports",
-    status: "github",
-    category: "Reports",
-    subCategory: "Data Reporting Module",
-    shortDescription: "A report-generation module that organises records into formatted, easy-to-read reports.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    highlights: ["Formatted report generation", "Clean tabular layouts"],
-    github: "https://github.com/amanupadhyay2030-rgb/pf_Reports",
-    liveDemo: ""
-  },
-  {
-    id: "ui-components",
-    featured: false,
-    title: "UI Components Library",
-    status: "github",
-    category: "Frontend",
-    subCategory: "Interface Building Blocks",
-    shortDescription: "Reusable interface layouts and components — including modular footer designs — built for quick reuse across web projects.",
-    technologies: ["HTML", "CSS"],
-    highlights: ["Reusable layouts", "Modular footer components", "Responsive design"],
-    github: "https://github.com/amanupadhyay2030-rgb/ui",
+    title: "Branded Card Generator",
+    status: "private",
+    category: "Python Automation",
+    shortDescription: "Reusable, configurable Python (Pillow) generators that produce branded cards in landscape and portrait formats, removing repetitive manual design work.",
+    technologies: ["Python", "Pillow"],
+    github: "",
     liveDemo: ""
   }
 ];

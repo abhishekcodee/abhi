@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { Code2, Cpu, Database, GraduationCap, Layout, Wrench } from 'lucide-react';
+import { Code2, Cpu, Database, GraduationCap, Layout, ShieldCheck, Wrench } from 'lucide-react';
 import { SKILLS_CATEGORIES } from '../data/skills';
 import { Section } from './Section';
 import { TiltCard } from './TiltCard';
 
-const ICONS = { Code2, Cpu, Database, GraduationCap, Layout, Wrench };
+const ICONS = { Code2, Cpu, Database, GraduationCap, Layout, ShieldCheck, Wrench };
 
 export function Skills() {
   const all = SKILLS_CATEGORIES.flatMap((c) => c.skills.map((s) => s.name));

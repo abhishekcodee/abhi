@@ -1,54 +1,37 @@
-/**
- * DEVELOPMENT JOURNEY DATA
- * 
- * CORE RULE — NO FAKE INFORMATION:
- * No fake employment history, fake job titles, or fake years of experience.
- * Describes only verified projects and technical engineering work.
- */
-
-export const DEVELOPMENT_JOURNEY = [
+// Real experience and education, from the résumé.
+export const EXPERIENCE = [
   {
-    id: "prayas-recruitment-dev",
-    category: "Full-Stack Development",
-    title: "PRAYAS Student Recruitment Portal",
-    subtitle: "Core PHP & MySQL Web Application",
-    description: "Engineered a full-stack student recruitment portal managing candidate registration, login authentication, candidate profiles, resume builder, webcam photo capture, video intro uploads, timed aptitude exams with auto-grading, admin management dashboards, notifications, and PDF resume generation.",
-    technologies: ["Core PHP", "MySQL", "PDO", "HTML", "CSS", "JavaScript", "XAMPP"],
+    id: "amp-iot",
+    company: "Absolute Motion Private Limited",
+    title: "IoT Developer",
+    period: "Nov 2025 – Present",
+    current: true,
     highlights: [
-      "Built registration and secure candidate login module",
-      "Created candidate profile management & interactive resume builder",
-      "Integrated browser webcam photo capture & video introduction upload",
-      "Developed timed examination engine with automated score calculation",
-      "Designed admin dashboard for candidate management and PDF resume export"
-    ]
+      "Developed the company HRMS as a Firebase-based progressive web app covering employee records, attendance and leave management with role-based access.",
+      "Automated branded asset creation with Python (Pillow) — reusable, configurable card generators for landscape and portrait formats, removing repetitive manual design work.",
+      "Develop and support IoT solutions in a cross-functional team, from task breakdown through troubleshooting and delivery.",
+      "Diagnose and resolve technical issues promptly, keeping internal tools and project workflows running.",
+    ],
+    technologies: ["Firebase", "Python", "Pillow", "IoT", "PWA"],
   },
   {
-    id: "prayas-lms-dev",
-    category: "LMS Platform Development",
-    title: "PRAYAS – The Automation Academy",
-    subtitle: "WordPress & Tutor LMS Integration",
-    description: "Developed and customized an industrial automation e-learning platform using WordPress and Tutor LMS. Built responsive course layouts, structured lesson delivery channels, student progress indicators, and self-assessment quizzes.",
-    technologies: ["WordPress", "PHP", "Tutor LMS", "HTML", "CSS", "JavaScript"],
+    id: "amp-intern",
+    company: "Absolute Motion Private Limited",
+    title: "Software Intern",
+    period: "Aug 2025 – Oct 2025",
     highlights: [
-      "Configured WordPress and Tutor LMS for technical course delivery",
-      "Structured industrial automation course modules and lesson tracks",
-      "Implemented student progress tracking and quiz assessment engine"
-    ]
+      "Contributed to internal software development tasks and learned the company's tools and workflows during a 3-month internship, before moving into the IoT Developer role.",
+    ],
+    technologies: [],
   },
-  {
-    id: "iot-automation-dev",
-    category: "IoT & Automation Projects",
-    title: "Python Automation & Hardware Telemetry",
-    subtitle: "Automation Scripts & Hardware Projects",
-    description: "Developed Python automation scripts for data parsing and background task execution, along with IoT hardware telemetry projects integrating microcontrollers and data logging.",
-    technologies: ["Python", "IoT", "MySQL", "Automation", "Git"],
-    highlights: [
-      "Created Python automation scripts for task execution and data handling",
-      "Explored IoT hardware integration and telemetry logging",
-      "Maintained version control with Git and GitHub"
-    ]
-  }
 ];
 
-// Backwards-compatible export for experience components
-export const EXPERIENCE_DATA = DEVELOPMENT_JOURNEY;
+export const EDUCATION = [
+  {
+    degree: "B.Sc. Information Technology",
+    school: "Vikas College of Arts, Science & Commerce — University of Mumbai",
+    detail: "CGPA 7.8",
+  },
+  { degree: "Higher Secondary (12th)", school: "Sterling School", detail: "2022" },
+  { degree: "Secondary (10th)", school: "Sterling School", detail: "2020" },
+];

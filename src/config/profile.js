@@ -8,44 +8,43 @@ export const PROFILE = {
   lastName: "Upadhyay",
   initials: "AU",
   role: "Software Developer",
-  roles: ["Software Developer", "Backend Engineer", "LMS Developer", "Automation & IoT"],
-  headline: "I build reliable web platforms, backend systems and automation that solve real problems.",
+  roles: ["Software Developer", "Full Stack Developer", "IoT Developer", "Python & Automation"],
+  headline:
+    "I build full-stack web applications, HR systems and Python automation tools — from database design and REST APIs to secure authentication and deployment.",
   statusBadge: "Open to opportunities",
-  location: "India",
+  currentRole: "IoT Developer at Absolute Motion Pvt. Ltd.",
+  location: "Mumbai, India",
 
-  // Public contact email shown on the site. Leave "" to hide.
-  email: "",
-
-  githubUsername: "amanupadhyay2030-rgb",
+  email: "amanupadhyay2030@gmail.com",
+  githubUsername: "abhishekcodee",
 
   socials: {
-    linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
-    github: "https://github.com/amanupadhyay2030-rgb",
+    linkedin: "https://www.linkedin.com/in/abhishek-upadhyay-a20617376",
+    github: "https://github.com/abhishekcodee",
     instagram: "", // e.g. "https://www.instagram.com/your-handle"
   },
 
-  // Path or URL to resume PDF (put file in /public and use "./resume.pdf"). "" hides the button.
-  resume: "",
+  // Served from /public. "" hides the résumé buttons.
+  resume: "./Abhishek_Upadhyay_Resume.pdf",
 
   about: [
-    "I'm a software developer focused on building practical, dependable and user-centred applications. My work spans Core PHP and MySQL backends, WordPress-based learning platforms, Python automation and IoT telemetry.",
-    "I enjoy owning a product end to end — from understanding the requirement and designing the database, to writing clean modular code, testing edge cases and shipping it to production.",
+    "I'm a Software Developer with over a year at Absolute Motion Pvt. Ltd. — first as a Software Intern, now as an IoT Developer — building full-stack web applications, HR systems and Python automation tools.",
+    "I work hands-on with Python, PHP, JavaScript, Node.js, MySQL and Firebase Firestore: designing schemas, writing REST APIs, implementing authentication (email OTP, role-based access) and deploying on Vercel, Render and Hostinger. I'm looking for Software Developer, Full Stack, Backend, Python, PHP or IoT roles in Mumbai or remote.",
   ],
 
   focusAreas: [
-    "Web Development",
-    "Backend Systems",
-    "LMS Platforms",
-    "Automation",
-    "IoT",
-    "Cloud (AWS)",
+    "Full Stack Development",
+    "Backend & REST APIs",
+    "Python Automation",
+    "IoT Development",
+    "Database Design",
+    "Authentication Systems",
   ],
 
-  // Only real, verifiable facts.
   facts: [
-    { label: "Based in", value: "India" },
-    { label: "Focus", value: "Web & Backend" },
-    { label: "Stack", value: "PHP · MySQL · Python · JS" },
-    { label: "Status", value: "Open to work" },
+    { label: "Experience", value: "1+ year, industry" },
+    { label: "Currently", value: "IoT Developer" },
+    { label: "Education", value: "B.Sc. IT · CGPA 7.8" },
+    { label: "Based in", value: "Mumbai, India" },
   ],
 };

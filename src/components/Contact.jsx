@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
 import { PROFILE } from '../config/profile';
 import { SOCIAL_LINKS } from './Socials';
 import { Section, fadeUp } from './Section';
@@ -39,13 +39,20 @@ export function Contact() {
           <div className="card mt-2 p-6 md:p-7">
             <p className="text-xs uppercase tracking-[0.2em] text-gold">Currently open to</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {['Full-time developer roles', 'Freelance web projects', 'LMS & e-learning builds', 'Automation & IoT work'].map((t) => (
+              {['Software Developer roles', 'Full Stack / Backend roles', 'Python & PHP development', 'IoT Developer roles'].map((t) => (
                 <li key={t} className="flex items-center gap-3 text-fg/85">
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" /> {t}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 border-t border-line pt-5 text-sm text-muted">Based in {PROFILE.location} · Open to remote and on-site roles.</p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+              <p className="text-sm text-muted">Based in {PROFILE.location} · Mumbai or remote.</p>
+              {PROFILE.resume && (
+                <a href={PROFILE.resume} download className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-ink hover:bg-gold-soft">
+                  <Download size={15} /> Résumé (PDF)
+                </a>
+              )}
+            </div>
           </div>
         </motion.div>
 

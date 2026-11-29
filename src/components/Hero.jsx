@@ -106,7 +106,7 @@ export function Hero() {
                 download
                 className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 text-sm font-medium text-fg transition-colors hover:border-gold/60 hover:text-gold"
               >
-                <Download size={16} /> Résumé
+                <Download size={16} /> Download résumé
               </a>
             ) : (
               <a
@@ -149,7 +149,7 @@ export function Hero() {
               />
             </div>
             <div className="absolute -right-4 bottom-[6%] rounded-full border border-line bg-panel/90 px-4 py-2 text-xs text-fg shadow-xl backdrop-blur sm:-right-10">
-              <span className="text-gold">●</span> {PROFILE.role}
+              <span className="text-gold">●</span> IoT Developer · Absolute Motion
             </div>
           </div>
         </motion.div>

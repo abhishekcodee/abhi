@@ -1,69 +1,64 @@
-/**
- * SKILLS DATA
- * 
- * CORE RULE — NO FAKE INFORMATION:
- * Only show technologies explicitly provided by Abhishek.
- * No fake skill percentages (e.g. Python - 95%).
- * Presented as simple skill cards and badges.
- */
-
+// Skills exactly as listed on the résumé.
 export const SKILLS_CATEGORIES = [
   {
-    id: "programming",
-    title: "Programming",
+    id: "languages",
+    title: "Languages",
     icon: "Code2",
     skills: [
-      { name: "Python", desc: "Automation scripts, data parsing, and IoT hardware daemons" },
-      { name: "PHP", desc: "Core PHP web development, PDO security, and backend logic" },
-      { name: "JavaScript", desc: "Interactive DOM scripting, frontend logic, and web APIs" }
-    ]
+      { name: "Python", desc: "Automation tools, data import scripts and image generation with Pillow" },
+      { name: "PHP", desc: "Core PHP backends and REST APIs with PDO prepared statements" },
+      { name: "JavaScript", desc: "Vanilla JS front ends, Node.js services and browser APIs" },
+      { name: "HTML5 · CSS3 · SQL", desc: "Semantic, responsive interfaces and relational queries" },
+    ],
   },
   {
-    id: "web",
-    title: "Web Development",
+    id: "frameworks",
+    title: "Frameworks & Tech",
     icon: "Layout",
     skills: [
-      { name: "HTML", desc: "Semantic page structure and accessible web markup" },
-      { name: "CSS", desc: "Responsive styling, modern layouts, and dark/light UI design" },
-      { name: "WordPress", desc: "CMS deployment, custom theme styling, and plugin integration" }
-    ]
+      { name: "Node.js", desc: "Backend services, authentication and email OTP flows" },
+      { name: "Vite", desc: "Fast modern front-end tooling" },
+      { name: "REST APIs", desc: "Designing and testing secure JSON APIs" },
+      { name: "WordPress", desc: "Company and training websites" },
+    ],
   },
   {
     id: "database",
-    title: "Database",
+    title: "Databases",
     icon: "Database",
     skills: [
-      { name: "MySQL", desc: "Relational table schemas, PDO prepared statements, and data management" }
-    ]
+      { name: "MySQL (PDO)", desc: "Schema design for profiles, exams, submissions and records" },
+      { name: "Firebase Firestore", desc: "Document data for PWA-based HR systems" },
+    ],
+  },
+  {
+    id: "auth",
+    title: "Authentication & Security",
+    icon: "ShieldCheck",
+    skills: [
+      { name: "Email OTP", desc: "Verification via Gmail SMTP" },
+      { name: "Role-based access", desc: "Admin / employee / student permission models" },
+      { name: "Firebase Auth", desc: "Email & password authentication" },
+    ],
   },
   {
     id: "tools",
-    title: "Tools & Environment",
+    title: "Tools & Deployment",
     icon: "Wrench",
     skills: [
-      { name: "Git", desc: "Version control and code repository history" },
-      { name: "GitHub", desc: "Remote repositories, code hosting, and open-source management" },
-      { name: "XAMPP", desc: "Local Apache, MySQL, and PHP development environment setup" }
-    ]
+      { name: "Git & GitHub", desc: "Version control and collaboration" },
+      { name: "Vercel · Render", desc: "Front-end and backend deployments" },
+      { name: "Hostinger · XAMPP", desc: "PHP hosting and local development" },
+    ],
   },
   {
-    id: "lms",
-    title: "LMS Platforms",
-    icon: "GraduationCap",
-    skills: [
-      { name: "Tutor LMS", desc: "Course creation, lesson delivery, and quiz evaluation" },
-      { name: "Moodle", desc: "E-learning platform setup and course configuration" },
-      { name: "Chamilo", desc: "Open-source LMS customization and user management" }
-    ]
-  },
-  {
-    id: "cloud-other",
-    title: "Cloud, IoT & Automation",
+    id: "iot",
+    title: "IoT & Automation",
     icon: "Cpu",
     skills: [
-      { name: "AWS", desc: "Cloud deployment and basic server hosting" },
-      { name: "IoT", desc: "Microcontroller telemetry and hardware integration" },
-      { name: "Automation", desc: "Background scripts and workflow automation" }
-    ]
-  }
+      { name: "IoT Development", desc: "Building and supporting IoT solutions in a cross-functional team" },
+      { name: "Industrial Automation", desc: "PLC, robotics and SCADA training content" },
+      { name: "Python Automation", desc: "Removing repetitive manual work with scripts" },
+    ],
+  },
 ];

@@ -1,13 +1,14 @@
 import { motion } from 'framer-motion';
-import { DEVELOPMENT_JOURNEY } from '../data/experience';
+import { Briefcase, GraduationCap } from 'lucide-react';
+import { EDUCATION, EXPERIENCE } from '../data/experience';
 import { PROJECT_LIFECYCLE } from '../data/projects';
 import { Section } from './Section';
 
 export function Journey() {
   return (
-    <Section id="journey" eyebrow="Journey" title="What I've been building." intro="Hands-on work across full-stack web, learning platforms and automation.">
+    <Section id="experience" eyebrow="Experience" title="Where I've been building." intro="Industry experience shipping internal tools, HR systems and IoT solutions.">
       <ol className="relative border-l border-line pl-8 md:pl-12">
-        {DEVELOPMENT_JOURNEY.map((j, i) => (
+        {EXPERIENCE.map((j, i) => (
           <motion.li
             key={j.id}
             initial={{ opacity: 0, x: -20 }}
@@ -17,22 +18,52 @@ export function Journey() {
             className="relative pb-14 last:pb-0"
           >
             <span className="absolute top-1.5 -left-[39px] grid h-4 w-4 place-items-center rounded-full border border-gold bg-ink md:-left-[55px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+              <span className={`h-1.5 w-1.5 rounded-full bg-gold ${j.current ? 'animate-pulse' : ''}`} />
             </span>
-            <p className="text-xs uppercase tracking-[0.2em] text-gold">{j.category}</p>
-            <h3 className="mt-2 font-display text-2xl text-fg md:text-3xl">{j.title}</h3>
-            <p className="mt-1 text-sm text-muted">{j.subtitle}</p>
-            <p className="mt-4 max-w-3xl leading-relaxed text-fg/80">{j.description}</p>
-            <ul className="mt-5 grid max-w-3xl gap-2 sm:grid-cols-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 className="font-display text-2xl text-fg md:text-3xl">{j.title}</h3>
+              <p className="font-mono text-sm text-gold">{j.period}</p>
+            </div>
+            <p className="mt-1 flex items-center gap-2 text-muted"><Briefcase size={14} /> {j.company}</p>
+            <ul className="mt-5 max-w-3xl space-y-3">
               {j.highlights.map((h) => (
-                <li key={h} className="flex gap-3 text-sm text-muted"><span className="text-gold">—</span>{h}</li>
+                <li key={h} className="flex gap-3 leading-relaxed text-fg/80"><span className="text-gold">—</span>{h}</li>
               ))}
             </ul>
+            {j.technologies.length > 0 && (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {j.technologies.map((t) => (
+                  <span key={t} className="rounded-md bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-fg/75">{t}</span>
+                ))}
+              </div>
+            )}
           </motion.li>
         ))}
       </ol>
 
-      <div className="mt-28">
+      <div className="mt-24">
+        <h3 className="mb-8 flex items-center gap-3 font-display text-2xl text-fg md:text-3xl">
+          <GraduationCap className="text-gold" /> Education
+        </h3>
+        <div className="grid gap-4 md:grid-cols-3">
+          {EDUCATION.map((e, i) => (
+            <motion.div
+              key={e.degree}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className={`card p-6 ${i === 0 ? 'border-gold/30 md:col-span-3 lg:col-span-1' : ''}`}
+            >
+              <p className="font-mono text-sm text-gold">{e.detail}</p>
+              <p className="mt-3 text-lg font-medium text-fg">{e.degree}</p>
+              <p className="mt-1 text-sm text-muted">{e.school}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-24">
         <h3 className="mb-10 font-display text-2xl text-fg md:text-3xl">How I work</h3>
         <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {PROJECT_LIFECYCLE.map((s, i) => (

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, ExternalLink, Lock } from 'lucide-react';
+import { ArrowUpRight, Check, ExternalLink, Hammer, Lock } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/projects';
 import { Section } from './Section';
 import { TiltCard } from './TiltCard';
@@ -8,7 +8,8 @@ import { GithubIcon } from './Icons';
 import { ProjectModal } from './ProjectModal';
 
 const STATUS = {
-  private: { label: 'Client / private', Icon: Lock },
+  private: { label: 'Company / private', Icon: Lock },
+  development: { label: 'In development', Icon: Hammer },
   github: { label: 'Open source', Icon: GithubIcon },
   live: { label: 'Live', Icon: ExternalLink },
 };
@@ -79,12 +80,17 @@ function FeaturedProject({ p, index, onOpen }) {
             </button>
           )}
           {p.liveDemo && (
-            <a href={p.liveDemo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-fg hover:text-gold">
+            <a href={p.liveDemo} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${p.caseStudy ? 'border border-line text-fg hover:border-gold/60 hover:text-gold' : 'bg-gold text-ink hover:bg-gold-soft'}`}>
               Live site <ExternalLink size={14} />
             </a>
           )}
-          <StatusTag status={p.status} />
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-medium text-fg transition-colors hover:border-gold/60 hover:text-gold">
+              <GithubIcon className="h-4 w-4" /> Source
+            </a>
+          )}
         </div>
+        <div className="mt-5"><StatusTag status={p.status} /></div>
       </div>
     </motion.article>
   );
@@ -133,7 +139,7 @@ export function Projects() {
       id="projects"
       eyebrow="Selected work"
       title="Projects built for real users."
-      intro="Production platforms used by students and administrators, plus tools and experiments I've built along the way."
+      intro="Production systems used by students, employees and administrators — from recruitment portals and HRMS to data dashboards and automation."
     >
       <div className="space-y-28">
         {featured.map((p, i) => (
